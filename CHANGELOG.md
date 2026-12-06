@@ -1,5 +1,18 @@
 # Changelog
 
+## Import Rules 1.1.1
+- Fix: convex and trimesh collision did nothing on models whose nodes are
+  scaled, e.g. FBX files exported from Blender with default settings (nodes
+  scaled x100, tiny vertices): physics objects fell through them. Collision
+  shapes are now built at their real size, and generated bodies are no longer
+  scaled (as Godot recommends).
+- Fix: convex collision was up to a few centimetres smaller than the mesh
+  (objects sank into rocks and props). It now matches the mesh exactly;
+  only meshes whose hull would have more than 256 points are simplified.
+- Tests: new physics test casts rays at every generated collision and checks
+  that they hit where the visible mesh is. Checked with glTF, GLB, FBX and
+  .blend files exported from Blender.
+
 ## Import Rules 1.1.0
 - New: hook points for add-ons. Rules can hold extra conditions and extra
   actions (`ImportRulesCondition`, `ImportRulesAction`). Hidden in the

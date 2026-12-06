@@ -1,0 +1,179 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "import_rules demo"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "rock_scaled",
+   "mesh": 0,
+   "translation": [
+    0,
+    0.6,
+    0
+   ],
+   "scale": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "rock_squashed",
+   "mesh": 1,
+   "translation": [
+    3,
+    0.3,
+    0
+   ],
+   "rotation": [
+    0,
+    0.25881904510252074,
+    0,
+    0.9659258262890683
+   ],
+   "scale": [
+    1.5,
+    0.5,
+    1.0
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "rock_scaled",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1
+     },
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "rock_squashed",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 2,
+      "NORMAL": 3
+     },
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "rock_scaled_mat",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.196,
+     0.1873,
+     0.1789,
+     1
+    ],
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.9
+   }
+  },
+  {
+   "name": "rock_squashed_mat",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.196,
+     0.1873,
+     0.1789,
+     1
+    ],
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.9
+   }
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC3",
+   "min": [
+    -0.01121080799411798,
+    -0.006727942984989804,
+    -0.010564956798102071
+   ],
+   "max": [
+    0.008204441359456974,
+    0.006557335495344064,
+    0.009700360306117779
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC3",
+   "min": [
+    -0.7780664789585419,
+    -0.5111529300772536,
+    -0.907799245619788
+   ],
+   "max": [
+    0.8558100403832288,
+    0.4730413556291285,
+    0.7321010542858858
+   ]
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC3"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 720
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 720,
+   "byteLength": 720
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1440,
+   "byteLength": 720
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2160,
+   "byteLength": 720
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 2880,
+   "uri": "data:application/octet-stream;base64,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"
+  }
+ ]
+}

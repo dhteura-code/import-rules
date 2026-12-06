@@ -80,12 +80,12 @@ def color_for(name):
 
 
 def write_gltf(path, objects):
-    """objects: list of (node_name, tris, translation, rotation_y_degrees)."""
+    """objects: list of (node_name, tris, translation, rotation_y_degrees[, scale])."""
     data = bytearray()
     gl = {"asset": {"version": "2.0", "generator": "import_rules demo"},
           "scene": 0, "scenes": [{"nodes": []}], "nodes": [], "meshes": [], "materials": [],
           "accessors": [], "bufferViews": [], "buffers": []}
-    for name, tris, tr, rot_y in objects:
+    for name, tris, tr, rot_y, *rest in objects:
         rgba = color_for(name)
         mat = {"name": name + "_mat", "pbrMetallicRoughness": {
             "baseColorFactor": list(rgba), "metallicFactor": 0.0, "roughnessFactor": 0.9}}
@@ -109,6 +109,8 @@ def write_gltf(path, objects):
         if rot_y:
             h = math.radians(rot_y) / 2
             node["rotation"] = [0, math.sin(h), 0, math.cos(h)]
+        if rest:
+            node["scale"] = list(rest[0])
         gl["nodes"].append(node)
         gl["scenes"][0]["nodes"].append(len(gl["nodes"]) - 1)
     gl["buffers"].append({"byteLength": len(data), "uri": "data:application/octet-stream;base64,"
@@ -117,6 +119,18 @@ def write_gltf(path, objects):
     with open(path, "w") as fh:
         json.dump(gl, fh, indent=1)
     print("wrote", os.path.relpath(path, os.path.join(ROOT, "..", "..")))
+
+
+TESTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "models")
+
+
+def write_test_models():
+    """Models for tests/test_physics.gd (not part of the demo)."""
+    # Like FBX files exported from Blender: nodes scaled x100, vertices in
+    # hundredths. Matched by the demo rule "Rocks" (Convex).
+    write_gltf(os.path.join(TESTS, "scaled_nodes.gltf"), [
+        ("rock_scaled", rock_tris(0.012, 3), (0, 0.6, 0), 0, (100, 100, 100)),
+        ("rock_squashed", rock_tris(1.0, 4), (3, 0.3, 0), 30, (1.5, 0.5, 1.0))])
 
 
 def main():
@@ -141,6 +155,7 @@ def main():
     # Trigger: matched by name "trigger_*" -> Area3D (no physical collision, only detection).
     write_gltf(os.path.join(ROOT, "props", "trigger_zone.gltf"), [
         ("trigger_zone", box_tris(2, 2, 2), (0, 1, 3), 0)])
+    write_test_models()
 
 
 if __name__ == "__main__":

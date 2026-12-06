@@ -7,6 +7,9 @@ extends EditorScenePostImportPlugin
 # importer options of that same file right before importing it.
 var _current_path: String = ""
 
+## Convex shapes with more points than this are simplified (slow physics otherwise).
+const MAX_CONVEX_POINTS := 256
+
 
 func _get_import_options(path: String) -> void:
 	_current_path = path
@@ -46,24 +49,50 @@ func _post_process(scene: Node) -> void:
 func _add_collision(scene: Node, mesh_instance: MeshInstance3D, rule: ImportRulesRule) -> CollisionObject3D:
 	var mesh: Mesh = mesh_instance.mesh
 	var aabb := mesh.get_aabb()
+	# The shape is built at its real size and the body is not scaled. Godot
+	# physics does not support scaled bodies well: e.g. FBX files exported from
+	# Blender have nodes scaled x100 with tiny vertices, and convex/trimesh
+	# shapes built that way get no collision at all.
+	var s := _scale_in_scene(mesh_instance, scene)
+	if is_zero_approx(s.x) or is_zero_approx(s.y) or is_zero_approx(s.z):
+		s = Vector3.ONE  # a flattened node: keep the old behaviour, no division by zero
+	var unscaled := s.is_equal_approx(Vector3.ONE)
 	var shape: Shape3D = null
 	var offset := Vector3.ZERO
 
 	match rule.collision:
 		ImportRulesRule.CollisionType.BOX:
 			var box := BoxShape3D.new()
-			box.size = aabb.size.max(Vector3.ONE * 0.001)
+			box.size = (aabb.size * s).abs().max(Vector3.ONE * 0.001)
 			shape = box
-			offset = aabb.get_center()
+			offset = aabb.get_center() * s
 		ImportRulesRule.CollisionType.SPHERE:
 			var sphere := SphereShape3D.new()
-			sphere.radius = maxf(aabb.size[aabb.get_longest_axis_index()] * 0.5, 0.001)
+			var size := (aabb.size * s).abs()
+			sphere.radius = maxf(size[size.max_axis_index()] * 0.5, 0.001)
 			shape = sphere
-			offset = aabb.get_center()
+			offset = aabb.get_center() * s
 		ImportRulesRule.CollisionType.CONVEX:
-			shape = mesh.create_convex_shape(true, true)
+			# The exact hull matches the mesh and is fast to build. Godot's
+			# simplified hull was up to 5 cm off on small props, so it is only
+			# used when the exact one has too many points (high-poly meshes).
+			var convex := mesh.create_convex_shape(true, false)
+			if convex and convex.points.size() > MAX_CONVEX_POINTS:
+				convex = mesh.create_convex_shape(true, true)
+			if convex and not unscaled:
+				var points := convex.points
+				for i in points.size():
+					points[i] *= s
+				convex.points = points
+			shape = convex
 		ImportRulesRule.CollisionType.TRIMESH:
-			shape = mesh.create_trimesh_shape()
+			var trimesh := mesh.create_trimesh_shape()
+			if trimesh and not unscaled:
+				var faces := trimesh.get_faces()
+				for i in faces.size():
+					faces[i] *= s
+				trimesh.set_faces(faces)
+			shape = trimesh
 
 	if shape == null:
 		push_warning("Import Rules: could not create a collision shape for '%s'." % mesh_instance.name)
@@ -77,6 +106,8 @@ func _add_collision(scene: Node, mesh_instance: MeshInstance3D, rule: ImportRule
 		body = StaticBody3D.new()
 		body.name = String(mesh_instance.name) + "_body"
 	body.set_meta(ImportRulesScanner.GENERATED_META, true)
+	if not unscaled:
+		body.transform = Transform3D(Basis.from_scale(Vector3.ONE / s), Vector3.ZERO)
 	body.collision_layer = rule.collision_layer
 	body.collision_mask = rule.collision_mask
 
@@ -90,3 +121,16 @@ func _add_collision(scene: Node, mesh_instance: MeshInstance3D, rule: ImportRule
 	body.add_child(collision_shape)
 	collision_shape.owner = scene
 	return body
+
+
+## The scale of a node in the imported scene (its own scale and its parents').
+static func _scale_in_scene(node: Node, scene: Node) -> Vector3:
+	var t := Transform3D.IDENTITY
+	var n := node
+	while n:
+		if n is Node3D:
+			t = (n as Node3D).transform * t
+		if n == scene:
+			break
+		n = n.get_parent()
+	return t.basis.get_scale()

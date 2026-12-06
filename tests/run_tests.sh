@@ -78,6 +78,7 @@ step "first import (fresh project, rules file from 1.0)" "$FREE" --import
 lint "every script parses (free only)" "$FREE"
 step "core unit tests" "$FREE" -s tests/test_core.gd -- free
 compare "demo models get the expected collision" "$FREE" "$ROOT/tests/expected/demo_free.txt"
+step "collision lines up with the visible meshes" "$FREE" -s tests/test_physics.gd
 
 # Import Rules Pro tests live in tests/run_tests_pro.sh (not in the public repository).
 if [ "$HAS_PRO" = yes ]; then
