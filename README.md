@@ -66,7 +66,7 @@ Want more? **Import Rules Pro** is a paid add-on that plugs into this plugin:
 - **Advanced size rules:** min/max size per axis
 - Support from the developer
 
-Coming soon on itch.io. The free plugin stays free and complete on its own.
+**[Get Import Rules Pro on itch.io](https://slipway-tools.itch.io/import-rules-pro)**. The free plugin stays free and complete on its own.
 
 ## Requirements
 Godot 4.5 or newer. Tested on 4.5.1, 4.6.2 and 4.7.2.
