@@ -1,5 +1,11 @@
 # Changelog
 
+## Import Rules 1.1.2
+- New: `ImportRulesContext.extent`, the mesh size along the scene's axes
+  (Y is up), as the mesh stands after the rotation of its nodes. Add-ons
+  should use it for "height": FBX files exported from Blender rotate nodes
+  by -90 degrees, so `size.y` is not the height there.
+
 ## Import Rules 1.1.1
 - Fix: convex and trimesh collision did nothing on models whose nodes are
   scaled, e.g. FBX files exported from Blender with default settings (nodes

@@ -27,6 +27,7 @@ static func collect_meshes(scene: Node, source_path: String) -> Array[ImportRule
 		ctx.mesh_name = String(mesh_instance.name)
 		ctx.size = world_size(mesh_instance, mesh.get_aabb())
 		ctx.largest_side = maxf(ctx.size.x, maxf(ctx.size.y, ctx.size.z))
+		ctx.extent = scene_extent(mesh_instance, mesh.get_aabb())
 		ctx.had_collision = has_collision(mesh_instance)
 		out.append(ctx)
 	return out
@@ -83,6 +84,18 @@ static func world_size(node: Node3D, aabb: AABB) -> Vector3:
 			basis = (n as Node3D).basis * basis
 		n = n.get_parent()
 	return aabb.size * Vector3(basis.x.length(), basis.y.length(), basis.z.length())
+
+
+## Mesh size along the scene's axes (Y is up), after the rotation and scale of
+## the node and its parents: the size of its axis-aligned bounding box.
+static func scene_extent(node: Node3D, aabb: AABB) -> Vector3:
+	var basis := Basis()
+	var n: Node = node
+	while n:
+		if n is Node3D:
+			basis = (n as Node3D).basis * basis
+		n = n.get_parent()
+	return (Transform3D(basis, Vector3.ZERO) * aabb).size
 
 
 ## Name of the Shape3D class a collision type creates ("" for NONE).

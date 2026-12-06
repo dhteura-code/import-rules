@@ -17,6 +17,7 @@ func _initialize() -> void:
 	test_name_and_size_matching()
 	test_first_match_wins()
 	test_scanner_tells_own_collision_from_generated()
+	test_scanner_measures_size()
 	if "free" in OS.get_cmdline_user_args():
 		test_free_only_project()
 	print("\n%d passed, %d failed" % [_passed, _failed])
@@ -186,4 +187,28 @@ func test_scanner_tells_own_collision_from_generated() -> void:
 	own.name = "StaticBody3D"  # what Godot's -col suffix creates
 	mi.add_child(own)
 	check(ImportRulesScanner.has_collision(mi) and ImportRulesScanner.generated_body(mi) == null, "-col body is own collision")
+	root.free()
+
+
+func test_scanner_measures_size() -> void:
+	# A 1 x 1 m plane lying flat, stored like FBX files from Blender: the
+	# vertices are in the node's XY plane and the node is rotated -90 degrees on X.
+	var root := Node3D.new()
+	var parent := Node3D.new()
+	parent.scale = Vector3(2, 2, 2)
+	root.add_child(parent)
+	var mi := MeshInstance3D.new()
+	mi.rotation_degrees = Vector3(-90, 0, 0)
+	parent.add_child(mi)
+	var aabb := AABB(Vector3(-0.5, -0.5, 0), Vector3(1, 1, 0))
+	var size := ImportRulesScanner.world_size(mi, aabb)
+	var extent := ImportRulesScanner.scene_extent(mi, aabb)
+	check(size.is_equal_approx(Vector3(2, 2, 0)), "size: own axes, with parent scale (got %s)" % size)
+	check(extent.is_equal_approx(Vector3(2, 0, 2)), "extent: scene axes, Y is up (got %s)" % extent)
+	# A 2 m plank turned 45 degrees: 2 m long by size, wider by extent.
+	mi.rotation_degrees = Vector3(0, 45, 0)
+	parent.scale = Vector3.ONE
+	var plank := AABB(Vector3(-1, 0, -0.05), Vector3(2, 0.1, 0.1))
+	check(is_equal_approx(ImportRulesScanner.world_size(mi, plank).x, 2.0), "rotated plank keeps its length")
+	check(is_equal_approx(ImportRulesScanner.scene_extent(mi, plank).y, 0.1), "rotated plank keeps its height")
 	root.free()

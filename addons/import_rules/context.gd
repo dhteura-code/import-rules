@@ -16,6 +16,11 @@ var mesh_name: String = ""
 var size: Vector3 = Vector3.ZERO
 ## The largest of size.x, size.y and size.z.
 var largest_side: float = 0.0
+## Mesh size along the scene's X, Y (up) and Z axes: the mesh as it stands in
+## the scene, after the rotation of its node and parents. Use it for "height".
+## (FBX files from Blender rotate nodes by -90 degrees, so size.y is not
+## always the height.)
+var extent: Vector3 = Vector3.ZERO
 ## True if the mesh already had collision before Import Rules ran
 ## (e.g. from Godot's "-col" name suffix). Import Rules does not add more.
 var had_collision: bool = false
