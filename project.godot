@@ -1,0 +1,21 @@
+; Demo project for the Import Rules plugin.
+; Open this folder in Godot 4.5+ to try the plugin.
+
+config_version=5
+
+[application]
+
+config/name="Import Rules Demo"
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.5")
+config/icon="res://icon.png"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/import_rules/plugin.cfg")
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Props"
+3d_physics/layer_3="Triggers"

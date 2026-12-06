@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ImportRulesSet" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/import_rules/rule.gd" id="1_leaj6"]
+[ext_resource type="Script" path="res://addons/import_rules/rule_set.gd" id="2_71s5p"]
+
+[sub_resource type="Resource" id="Resource_6jgdy"]
+script = ExtResource("1_leaj6")
+rule_name = "Skip decals"
+name_pattern = "*decal*"
+collision = 0
+
+[sub_resource type="Resource" id="Resource_x32ek"]
+script = ExtResource("1_leaj6")
+rule_name = "Walls"
+folder = "res://models/walls/"
+
+[sub_resource type="Resource" id="Resource_erxtv"]
+script = ExtResource("1_leaj6")
+rule_name = "Rocks"
+name_pattern = "rock_*"
+collision = 3
+
+[sub_resource type="Resource" id="Resource_ob6oo"]
+script = ExtResource("1_leaj6")
+enabled = false
+rule_name = "Disabled trigger rule"
+folder = "res://levels/*/triggers/"
+name_pattern = "zone_*"
+min_size = 0.5
+collision = 2
+body = 1
+collision_layer = 8
+collision_mask = 3
+
+[resource]
+script = ExtResource("2_71s5p")
+rules = Array[ExtResource("1_leaj6")]([SubResource("Resource_6jgdy"), SubResource("Resource_x32ek"), SubResource("Resource_erxtv"), SubResource("Resource_ob6oo")])

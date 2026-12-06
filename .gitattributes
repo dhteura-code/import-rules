@@ -1,0 +1,19 @@
+# Normalize line endings.
+* text=auto eol=lf
+*.png binary
+
+# The Godot Asset Library installs from the repository's zip download.
+# Leave only addons/import_rules in that zip: everything else is for developers.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/CHANGELOG.md export-ignore
+/LICENSE export-ignore
+/icon.png export-ignore
+/icon.png.import export-ignore
+/project.godot export-ignore
+/import_rules.tres export-ignore
+/demo export-ignore
+/screenshots export-ignore
+/tests export-ignore
+/tools export-ignore

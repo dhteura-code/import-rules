@@ -1,0 +1,7 @@
+# Godot 4: editor cache, rebuilt automatically. (.import files SHOULD be committed.)
+.godot/
+/android/
+
+# OS files
+.DS_Store
+Thumbs.db

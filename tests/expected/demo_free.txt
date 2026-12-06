@@ -1,0 +1,15 @@
+res://demo/models/level/floor.gltf
+  floor              rule=Level floor            StaticBody3D, shape=ConcavePolygonShape3D, layer=1
+res://demo/models/walls/walls.gltf
+  wall_long          rule=Walls                  StaticBody3D, shape=BoxShape3D, layer=1
+  wall_short         rule=Walls                  StaticBody3D, shape=BoxShape3D, layer=1
+res://demo/models/nature/rocks.gltf
+  rock_01            rule=Rocks                  StaticBody3D, shape=ConvexPolygonShape3D, layer=1
+  rock_02            rule=Rocks                  StaticBody3D, shape=ConvexPolygonShape3D, layer=1
+  rock_decal_moss    rule=Skip decals            no collision
+res://demo/models/props/props.gltf
+  crate              rule=Props (20 cm and up)   StaticBody3D, shape=BoxShape3D, layer=2
+  pebble             rule=-                      no collision
+  barrel             rule=Props (20 cm and up)   StaticBody3D, shape=ConcavePolygonShape3D, layer=1
+res://demo/models/props/trigger_zone.gltf
+  trigger_zone       rule=Trigger zones          Area3D, shape=BoxShape3D, layer=4

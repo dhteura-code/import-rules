@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ImportRulesSet" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://addons/import_rules/rule.gd" id="1_csxna"]
+[ext_resource type="Script" path="res://addons/import_rules/rule_set.gd" id="2_wmh68"]
+
+[sub_resource type="Resource" id="Resource_ijgh4"]
+script = ExtResource("1_csxna")
+rule_name = "Skip decals"
+name_pattern = "*decal*"
+collision = 0
+
+[sub_resource type="Resource" id="Resource_mls7g"]
+script = ExtResource("1_csxna")
+rule_name = "Level floor"
+folder = "res://demo/models/level/"
+collision = 4
+
+[sub_resource type="Resource" id="Resource_f7c2p"]
+script = ExtResource("1_csxna")
+rule_name = "Walls"
+folder = "res://demo/models/walls/"
+
+[sub_resource type="Resource" id="Resource_1fwh3"]
+script = ExtResource("1_csxna")
+rule_name = "Rocks"
+name_pattern = "rock_*"
+collision = 3
+
+[sub_resource type="Resource" id="Resource_48c34"]
+script = ExtResource("1_csxna")
+rule_name = "Trigger zones"
+name_pattern = "trigger_*"
+body = 1
+collision_layer = 4
+
+[sub_resource type="Resource" id="Resource_8ot50"]
+script = ExtResource("1_csxna")
+rule_name = "Props (20 cm and up)"
+folder = "res://demo/models/props/"
+min_size = 0.2
+collision_layer = 2
+
+[resource]
+script = ExtResource("2_wmh68")
+rules = Array[ExtResource("1_csxna")]([SubResource("Resource_ijgh4"), SubResource("Resource_mls7g"), SubResource("Resource_f7c2p"), SubResource("Resource_1fwh3"), SubResource("Resource_48c34"), SubResource("Resource_8ot50")])
